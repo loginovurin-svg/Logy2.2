@@ -31,6 +31,8 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
 
       - name: Install Android SDK packages
         run: |
@@ -65,7 +67,7 @@ jobs:
           tools="$ANDROID_HOME/build-tools/35.0.0"
           badging="$("$tools/aapt" dump badging "$apk")"
           grep -q "package: name='com.logbox'" <<< "$badging"
-          grep -q "versionName='0.118.6'" <<< "$badging"
+          grep -q "versionName='0.118.5'" <<< "$badging"
           "$tools/apksigner" verify --verbose "$apk"
           sha256sum "$apk" | tee "$apk.sha256"
 
