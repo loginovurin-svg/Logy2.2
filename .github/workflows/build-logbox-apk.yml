@@ -51,20 +51,12 @@ jobs:
           ./gradlew --no-daemon --max-workers=2 --console=plain \
             :app:assembleDebug
 
-      - name: List all APK files
-        run: |
-          echo "📁 Ищу все APK файлы рекурсивно..."
-          find app-source/termux-app/app/build/outputs -name "*.apk" -type f 2>/dev/null || echo "APK файлы не найдены"
-          echo ""
-          echo "📁 Содержимое директории debug:"
-          ls -la app-source/termux-app/app/build/outputs/apk/debug/ 2>/dev/null || echo "Директория debug не найдена"
-
       - name: Verify arm64 APK and write checksum
         shell: bash
         run: |
           set -euo pipefail
           shopt -s nullglob
-          apks=(app-source/termux-app/app/build/outputs/apk/debug/*arm64-v8a*.apk)
+          apks=(app-source/termux-app/app/build/outputs/apk/debug/*arm64-v8a.apk)
           if [[ "${#apks[@]}" -ne 1 ]]; then
             echo "❌ Expected exactly one arm64-v8a APK; found ${#apks[@]}."
             echo "📁 Все файлы в директории:"
@@ -85,8 +77,8 @@ jobs:
         with:
           name: LogBox-debug-arm64-v8a
           path: |
-            app-source/termux-app/app/build/outputs/apk/debug/*arm64-v8a*.apk
-            app-source/termux-app/app/build/outputs/apk/debug/*arm64-v8a*.apk.sha256
+            app-source/termux-app/app/build/outputs/apk/debug/*arm64-v8a.apk
+            app-source/termux-app/app/build/outputs/apk/debug/*arm64-v8a.apk.sha256
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
